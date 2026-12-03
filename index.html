@@ -132,7 +132,7 @@
       font-weight: 400;
     }
 
-    /* Pilha vertical central com dois botões maiores e ilustrações esmaecidas ao fundo */
+    /* Pilha vertical central com botões e ilustrações esmaecidas ao fundo */
     .buttons-stack {
       width: 100%;
       max-width: 440px;
@@ -197,6 +197,12 @@
       box-shadow: 0 14px 30px rgba(5, 150, 105, 0.36);
     }
 
+    .route-btn.foz {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.88), rgba(37, 99, 235, 0.94));
+      border: 1.5px solid rgba(103, 232, 249, 0.62);
+      box-shadow: 0 14px 30px rgba(6, 182, 212, 0.36);
+    }
+
     .route-btn:hover,
     .route-btn:focus-visible {
       transform: translateY(-2px);
@@ -213,6 +219,12 @@
     .route-btn.marau:focus-visible {
       box-shadow: 0 18px 36px rgba(16, 185, 129, 0.5);
       border-color: #a7f3d0;
+    }
+
+    .route-btn.foz:hover,
+    .route-btn.foz:focus-visible {
+      box-shadow: 0 18px 36px rgba(6, 182, 212, 0.52);
+      border-color: #a5f3fc;
     }
 
     .route-btn:active {
@@ -358,6 +370,54 @@
           <circle cx="369" cy="33" r="3" fill="#ffffff"/>
         </svg>
         <span class="btn-label">Itinerário para Maraú</span>
+      </a>
+
+      <!-- Botão Foz do Iguaçu com ilustração esmaecida das Cataratas, arco-íris, passarela e vegetação ao fundo -->
+      <a href="https://agomespkjp-spec.github.io/Foz-do-aguacu/" class="route-btn foz">
+        <svg class="btn-bg-art" viewBox="0 0 440 100" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Arco-íris sutil sobre as quedas d'água -->
+          <path d="M125 82 A 95 75 0 0 1 315 82" stroke="#ffffff" stroke-width="4" stroke-opacity="0.55" fill="none"/>
+          <path d="M135 82 A 85 65 0 0 1 305 82" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.35" fill="none"/>
+
+          <!-- Paredão rochoso esquerdo e quedas d'água em degraus -->
+          <path d="M0 18 L 118 18 L 138 42 L 175 42 L 195 76 L 0 76 Z" fill="#ffffff" fill-opacity="0.35"/>
+          <!-- Cascatas esquerda -->
+          <path d="M22 18 Q 34 45, 36 82 L 54 82 Q 52 45, 42 18 Z" fill="#ffffff" fill-opacity="0.85"/>
+          <path d="M62 18 Q 76 46, 80 82 L 102 82 Q 98 46, 86 18 Z" fill="#ffffff" fill-opacity="0.9"/>
+          <path d="M132 42 Q 144 60, 148 84 L 168 84 Q 164 60, 154 42 Z" fill="#ffffff" fill-opacity="0.8"/>
+
+          <!-- Paredão rochoso direito e quedas d'água -->
+          <path d="M440 20 L 322 20 L 298 46 L 265 46 L 245 78 L 440 78 Z" fill="#ffffff" fill-opacity="0.35"/>
+          <!-- Cascatas direita -->
+          <path d="M398 20 Q 386 46, 384 82 L 404 82 Q 406 46, 418 20 Z" fill="#ffffff" fill-opacity="0.85"/>
+          <path d="M352 20 Q 338 48, 334 82 L 358 82 Q 362 48, 374 20 Z" fill="#ffffff" fill-opacity="0.9"/>
+          <path d="M286 46 Q 274 62, 270 84 L 290 84 Q 294 62, 304 46 Z" fill="#ffffff" fill-opacity="0.8"/>
+
+          <!-- Passarela / Mirante central sobre a água -->
+          <path d="M156 76 L 284 76" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="172" y1="70" x2="172" y2="76" stroke="#ffffff" stroke-width="2"/>
+          <line x1="196" y1="70" x2="196" y2="76" stroke="#ffffff" stroke-width="2"/>
+          <line x1="220" y1="70" x2="220" y2="76" stroke="#ffffff" stroke-width="2"/>
+          <line x1="244" y1="70" x2="244" y2="76" stroke="#ffffff" stroke-width="2"/>
+          <line x1="268" y1="70" x2="268" y2="76" stroke="#ffffff" stroke-width="2"/>
+          <path d="M164 70 L 276 70" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Nuvens de névoa / espuma na base das cataratas -->
+          <circle cx="48" cy="85" r="13" fill="#ffffff"/>
+          <circle cx="72" cy="87" r="15" fill="#ffffff"/>
+          <circle cx="98" cy="86" r="14" fill="#ffffff"/>
+          <circle cx="128" cy="88" r="13" fill="#ffffff"/>
+          <circle cx="158" cy="88" r="12" fill="#ffffff"/>
+          <circle cx="282" cy="88" r="12" fill="#ffffff"/>
+          <circle cx="312" cy="88" r="13" fill="#ffffff"/>
+          <circle cx="342" cy="86" r="14" fill="#ffffff"/>
+          <circle cx="368" cy="87" r="15" fill="#ffffff"/>
+          <circle cx="394" cy="85" r="13" fill="#ffffff"/>
+
+          <!-- Rio Iguaçu na base -->
+          <path d="M0 88 Q 110 82, 220 88 T 440 88 L 440 100 L 0 100 Z" fill="#ffffff"/>
+        </svg>
+        <span class="btn-label">Itinerário para Foz do Iguaçu</span>
       </a>
     </div>
   </main>
