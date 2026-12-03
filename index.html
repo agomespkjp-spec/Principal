@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Meus Roteiros" />
+  <title>Meus Roteiros de Viagem • Central de Itinerários</title>
+  <style>
+    :root {
+      --bg-deep: #071324;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-deep);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      padding-top: calc(env(safe-area-inset-top, 12px) + 12px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 12px);
+      padding-left: calc(env(safe-area-inset-left, 16px) + 4px);
+      padding-right: calc(env(safe-area-inset-right, 16px) + 4px);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 85% 78%, rgba(52, 211, 153, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 50% 45%, rgba(30, 58, 138, 0.36) 0%, transparent 72%),
+        linear-gradient(155deg, #060f1e 0%, #0d2544 50%, #09353c 100%);
+    }
+
+    .map-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-route-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      flex: 1;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .top-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #bae6fd;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hero-header {
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-header h1 {
+      font-size: clamp(28px, 6.2vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.12;
+      background: linear-gradient(135deg, #ffffff 15%, #bae6fd 65%, #a7f3d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-header p {
+      font-size: clamp(14.5px, 3.5vw, 17px);
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* Pilha vertical central com dois botões maiores e ilustrações esmaecidas ao fundo */
+    .buttons-stack {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    .route-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 82px;
+      padding: 22px 28px;
+      border-radius: 26px;
+      text-decoration: none;
+      font-size: clamp(18px, 4.5vw, 21px);
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    .route-btn .btn-label {
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 10px rgba(3, 12, 26, 0.55);
+    }
+
+    .route-btn .btn-bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.24;
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+
+    .route-btn:hover .btn-bg-art {
+      opacity: 0.32;
+      transform: scale(1.03);
+    }
+
+    .route-btn.goiania {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(2, 132, 199, 0.94));
+      border: 1.5px solid rgba(125, 211, 252, 0.6);
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.36);
+    }
+
+    .route-btn.marau {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.94));
+      border: 1.5px solid rgba(110, 231, 183, 0.6);
+      box-shadow: 0 14px 30px rgba(5, 150, 105, 0.36);
+    }
+
+    .route-btn:hover,
+    .route-btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .route-btn.goiania:hover,
+    .route-btn.goiania:focus-visible {
+      box-shadow: 0 18px 36px rgba(14, 165, 233, 0.5);
+      border-color: #bae6fd;
+    }
+
+    .route-btn.marau:hover,
+    .route-btn.marau:focus-visible {
+      box-shadow: 0 18px 36px rgba(16, 185, 129, 0.5);
+      border-color: #a7f3d0;
+    }
+
+    .route-btn:active {
+      transform: scale(0.985);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 8px 16px 6px;
+      font-size: 12px;
+      color: rgba(203, 213, 225, 0.72);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        max-width: 720px;
+        gap: 32px;
+      }
+      .buttons-stack {
+        max-width: 480px;
+        gap: 20px;
+      }
+      .route-btn {
+        min-height: 92px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="map-grid" aria-hidden="true"></div>
+
+  <svg class="bg-route-svg" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M-40 640 C 260 590, 340 240, 620 280 C 890 320, 960 120, 1260 160" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 10" />
+    <path d="M-20 710 C 310 660, 440 420, 720 450 C 980 480, 1050 290, 1250 310" stroke="#34d399" stroke-width="2.5" stroke-dasharray="6 12" />
+    <circle cx="620" cy="280" r="7" fill="#38bdf8" />
+    <circle cx="720" cy="450" r="7" fill="#34d399" />
+  </svg>
+
+  <main class="container">
+    <div class="top-block">
+      <div class="badge-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+          <line x1="9" y1="3" x2="9" y2="18"></line>
+          <line x1="15" y1="6" x2="15" y2="21"></line>
+        </svg>
+        <span>Painel de Navegação &amp; Roteiros</span>
+      </div>
+
+      <header class="hero-header">
+        <h1>Escolha seu próximo itinerário</h1>
+        <p>Acesse rapidamente seus roteiros completos com acompanhamento por GPS em tempo real, previsão de horários e alertas de radares na rodovia.</p>
+      </header>
+    </div>
+
+    <div class="buttons-stack">
+      <!-- Botão Goiânia com silhueta esmaecida de prédios ao fundo -->
+      <a href="https://agomespkjp-spec.github.io/Aguas-claras-Goiania/" class="route-btn goiania">
+        <svg class="btn-bg-art" viewBox="0 0 440 100" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Prédio 1 -->
+          <rect x="18" y="34" width="34" height="66" rx="2" fill="#ffffff"/>
+          <rect x="24" y="42" width="6" height="6" fill="#0284c7"/>
+          <rect x="34" y="42" width="6" height="6" fill="#0284c7"/>
+          <rect x="24" y="54" width="6" height="6" fill="#0284c7"/>
+          <rect x="34" y="54" width="6" height="6" fill="#0284c7"/>
+          <rect x="24" y="66" width="6" height="6" fill="#0284c7"/>
+          <rect x="34" y="66" width="6" height="6" fill="#0284c7"/>
+          <!-- Prédio 2 (torre alta) -->
+          <rect x="58" y="14" width="42" height="86" rx="2" fill="#ffffff"/>
+          <line x1="79" y1="4" x2="79" y2="14" stroke="#ffffff" stroke-width="2.5"/>
+          <rect x="65" y="22" width="7" height="7" fill="#0284c7"/>
+          <rect x="76" y="22" width="7" height="7" fill="#0284c7"/>
+          <rect x="87" y="22" width="7" height="7" fill="#0284c7"/>
+          <rect x="65" y="34" width="7" height="7" fill="#0284c7"/>
+          <rect x="76" y="34" width="7" height="7" fill="#0284c7"/>
+          <rect x="87" y="34" width="7" height="7" fill="#0284c7"/>
+          <rect x="65" y="46" width="7" height="7" fill="#0284c7"/>
+          <rect x="76" y="46" width="7" height="7" fill="#0284c7"/>
+          <rect x="87" y="46" width="7" height="7" fill="#0284c7"/>
+          <rect x="65" y="58" width="7" height="7" fill="#0284c7"/>
+          <rect x="76" y="58" width="7" height="7" fill="#0284c7"/>
+          <rect x="87" y="58" width="7" height="7" fill="#0284c7"/>
+          <!-- Prédio 3 -->
+          <rect x="106" y="42" width="32" height="58" rx="2" fill="#ffffff"/>
+          <rect x="112" y="50" width="6" height="6" fill="#0284c7"/>
+          <rect x="124" y="50" width="6" height="6" fill="#0284c7"/>
+          <rect x="112" y="62" width="6" height="6" fill="#0284c7"/>
+          <rect x="124" y="62" width="6" height="6" fill="#0284c7"/>
+          <!-- Prédios lado direito -->
+          <rect x="304" y="38" width="34" height="62" rx="2" fill="#ffffff"/>
+          <rect x="310" y="46" width="6" height="6" fill="#0284c7"/>
+          <rect x="322" y="46" width="6" height="6" fill="#0284c7"/>
+          <rect x="310" y="58" width="6" height="6" fill="#0284c7"/>
+          <rect x="322" y="58" width="6" height="6" fill="#0284c7"/>
+          <!-- Torre alta direita -->
+          <rect x="344" y="16" width="44" height="84" rx="2" fill="#ffffff"/>
+          <polygon points="344,16 366,6 388,16" fill="#ffffff"/>
+          <rect x="351" y="24" width="7" height="7" fill="#0284c7"/>
+          <rect x="363" y="24" width="7" height="7" fill="#0284c7"/>
+          <rect x="375" y="24" width="7" height="7" fill="#0284c7"/>
+          <rect x="351" y="36" width="7" height="7" fill="#0284c7"/>
+          <rect x="363" y="36" width="7" height="7" fill="#0284c7"/>
+          <rect x="375" y="36" width="7" height="7" fill="#0284c7"/>
+          <rect x="351" y="48" width="7" height="7" fill="#0284c7"/>
+          <rect x="363" y="48" width="7" height="7" fill="#0284c7"/>
+          <rect x="375" y="48" width="7" height="7" fill="#0284c7"/>
+          <rect x="351" y="60" width="7" height="7" fill="#0284c7"/>
+          <rect x="363" y="60" width="7" height="7" fill="#0284c7"/>
+          <rect x="375" y="60" width="7" height="7" fill="#0284c7"/>
+          <!-- Prédio 6 -->
+          <rect x="394" y="44" width="30" height="56" rx="2" fill="#ffffff"/>
+          <rect x="400" y="52" width="6" height="6" fill="#0284c7"/>
+          <rect x="411" y="52" width="6" height="6" fill="#0284c7"/>
+          <rect x="400" y="64" width="6" height="6" fill="#0284c7"/>
+          <rect x="411" y="64" width="6" height="6" fill="#0284c7"/>
+        </svg>
+        <span class="btn-label">Itinerário para Goiania</span>
+      </a>
+
+      <!-- Botão Maraú com ilustração esmaecida de praia, mar, sol e coqueiro ao fundo -->
+      <a href="https://agomespkjp-spec.github.io/Roteiro-Mara-/" class="route-btn marau">
+        <svg class="btn-bg-art" viewBox="0 0 440 100" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Sol sobre o horizonte -->
+          <circle cx="92" cy="36" r="16" fill="#ffffff"/>
+          <!-- Linha do mar e ondas -->
+          <path d="M0 64 Q 70 56, 140 64 T 280 64 T 440 64 L 440 100 L 0 100 Z" fill="#ffffff" fill-opacity="0.45"/>
+          <path d="M18 73 Q 45 69, 72 73" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M120 76 Q 152 72, 184 76" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Faixa de areia da praia -->
+          <path d="M235 100 Q 325 74, 440 78 L 440 100 Z" fill="#ffffff"/>
+          <!-- Tronco do coqueiro -->
+          <path d="M362 84 Q 354 54, 366 28" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Folhas do coqueiro -->
+          <path d="M366 28 C 346 14, 326 18, 316 30 C 334 26, 350 26, 366 28 Z" fill="#ffffff"/>
+          <path d="M366 28 C 344 26, 328 38, 324 52 C 338 42, 352 34, 366 28 Z" fill="#ffffff"/>
+          <path d="M366 28 C 386 14, 408 18, 418 30 C 400 26, 382 26, 366 28 Z" fill="#ffffff"/>
+          <path d="M366 28 C 388 26, 404 38, 408 52 C 394 42, 380 34, 366 28 Z" fill="#ffffff"/>
+          <path d="M366 28 C 362 12, 372 8, 382 14 C 374 18, 370 22, 366 28 Z" fill="#ffffff"/>
+          <!-- Coquinhos -->
+          <circle cx="362" cy="33" r="3" fill="#ffffff"/>
+          <circle cx="369" cy="33" r="3" fill="#ffffff"/>
+        </svg>
+        <span class="btn-label">Itinerário para Maraú</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    Central de Itinerários • Compatível com Celular, Tablet e Computador
+  </footer>
+</body>
+</html>
