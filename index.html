@@ -139,7 +139,7 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 18px;
+      gap: 16px;
     }
 
     .route-btn {
@@ -148,8 +148,8 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 82px;
-      padding: 22px 28px;
+      min-height: 80px;
+      padding: 20px 28px;
       border-radius: 26px;
       text-decoration: none;
       font-size: clamp(18px, 4.5vw, 21px);
@@ -203,6 +203,12 @@
       box-shadow: 0 14px 30px rgba(6, 182, 212, 0.36);
     }
 
+    .route-btn.brasilia {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.88), rgba(217, 119, 6, 0.94));
+      border: 1.5px solid rgba(253, 224, 71, 0.62);
+      box-shadow: 0 14px 30px rgba(217, 119, 6, 0.36);
+    }
+
     .route-btn:hover,
     .route-btn:focus-visible {
       transform: translateY(-2px);
@@ -227,6 +233,12 @@
       border-color: #a5f3fc;
     }
 
+    .route-btn.brasilia:hover,
+    .route-btn.brasilia:focus-visible {
+      box-shadow: 0 18px 36px rgba(245, 158, 11, 0.52);
+      border-color: #fef08a;
+    }
+
     .route-btn:active {
       transform: scale(0.985);
     }
@@ -243,14 +255,14 @@
     @media (min-width: 768px) {
       .container {
         max-width: 720px;
-        gap: 32px;
+        gap: 28px;
       }
       .buttons-stack {
         max-width: 480px;
-        gap: 20px;
+        gap: 18px;
       }
       .route-btn {
-        min-height: 92px;
+        min-height: 88px;
       }
     }
   </style>
@@ -418,6 +430,39 @@
           <path d="M0 88 Q 110 82, 220 88 T 440 88 L 440 100 L 0 100 Z" fill="#ffffff"/>
         </svg>
         <span class="btn-label">Itinerário para Foz do Iguaçu</span>
+      </a>
+
+      <!-- Botão GPS Brasília com silhueta esmaecida da Catedral, Congresso Nacional e sinal de radar/GPS -->
+      <a href="https://agomespkjp-spec.github.io/Radar-bsb/" class="route-btn brasilia">
+        <svg class="btn-bg-art" viewBox="0 0 440 100" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Catedral de Brasília à esquerda -->
+          <path d="M36 92 C 46 66, 56 44, 62 24" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M108 92 C 98 66, 88 44, 82 24" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M50 92 C 56 68, 63 46, 68 24" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M94 92 C 88 68, 81 46, 76 24" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M72 92 L 72 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Coroa superior da Catedral -->
+          <ellipse cx="72" cy="24" rx="12" ry="3.5" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+          <path d="M32 92 L 112 92" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Ondas de sinal GPS / Radar no centro -->
+          <circle cx="220" cy="48" r="16" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.5"/>
+          <circle cx="220" cy="48" r="28" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="6 6" stroke-opacity="0.35"/>
+
+          <!-- Congresso Nacional à direita -->
+          <!-- Base horizontal -->
+          <rect x="292" y="76" width="124" height="16" rx="2" fill="#ffffff"/>
+          <!-- Cúpula menor (Senado) -->
+          <path d="M304 76 A 18 16 0 0 1 340 76 Z" fill="#ffffff"/>
+          <!-- Torres gêmeas -->
+          <rect x="348" y="22" width="11" height="54" rx="1.5" fill="#ffffff"/>
+          <rect x="363" y="22" width="11" height="54" rx="1.5" fill="#ffffff"/>
+          <line x1="359" y1="46" x2="363" y2="46" stroke="#ffffff" stroke-width="3"/>
+          <!-- Cúpula invertida (Câmara dos Deputados) -->
+          <path d="M376 62 A 20 14 0 0 0 416 62 Z" fill="#ffffff"/>
+          <rect x="386" y="62" width="20" height="14" fill="#ffffff"/>
+        </svg>
+        <span class="btn-label">GPS Brasília</span>
       </a>
     </div>
   </main>
